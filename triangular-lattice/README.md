@@ -11,6 +11,8 @@
 
 两个数字只约束上述证明，不能单独用来夹住物理量。第一类允许大支撑正算符，第二类允许任意复系数的远距交叉项，尚未排除混合使用两类方法。比较上端来自 [PR 296385](https://github.com/lefttosolve2/open-math-agents/pull/296385) 及 [PR 300428](https://github.com/lefttosolve2/open-math-agents/pull/300428) 的提案。这里不依赖它们通过审核。
 
+较小的 21 点见证只约束直径至多 4 的局部簇，见[方格和三角格的两个有限周期格](../periodic-clusters/)。它可以用更少内存复算。
+
 ## 复验
 
 在此目录执行 `python -B run21.py`。建议 Python 3.12 以上和 NumPy 2.0 以上。不要关闭断言。27 点整数展开需要约 0.6 GB 内存。15 周期矩、驻定与线性代数检查仅用 Python 标准库。所有见证直接附带，复验不需要联网、SciPy、优化器或原工作区。

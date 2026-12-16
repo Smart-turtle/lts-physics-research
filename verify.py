@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parent
 QUICK = {
     "mono-unstable": ["verify.py", "robust.py"],
     "bb84": ["run_checks.py"],
-    "random-cluster": ["run18.py"],
+    "random-cluster": ["run18.py", "gluing.py", "twins.py"],
+    "seven-bodies": ["positive.py", "negative.py"],
     "monostable": ["covariance.py", "arcproof.py", "faces19.py"],
     "triangular-lattice": ["spincheck.py", "check15.py", "local15.py", "edgecases.py"],
 }
@@ -21,6 +22,7 @@ FULL = {
     "triangular-lattice": ["run21.py"],
     "quantum-entropy": ["run20.py"],
     "ququints": ["verify_all.py"],
+    "periodic-clusters": ["verify.py"],
 }
 
 def integrity():
@@ -45,10 +47,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("module", nargs="?", choices=list(FULL),
                         help="run the full checks for this module")
-    parser.add_argument("--full", action="store_true", help="run all seven modules")
+    parser.add_argument("--full", action="store_true", help="run every module")
     parser.add_argument("--data-only", action="store_true", help="only verify input hashes")
     args = parser.parse_args()
-    if sum([bool(args.module),args.full,args.data_only])>1:
+    if sum([bool(args.module), args.full, args.data_only]) > 1:
         parser.error("Choose only one of a module, --full or --data-only")
     if not __debug__:
         raise RuntimeError("Run without -O or PYTHONOPTIMIZE")
@@ -66,7 +68,7 @@ def main():
         for program in programs:
             print(f"\n--- {name}/{program}", flush=True)
             subprocess.run([sys.executable, "-B", program], cwd=ROOT/name, env=env, check=True)
-    scope = "selected full" if args.module or args.full else "quick subset"
+    scope = "all modules" if args.full else ("selected full" if args.module else "quick subset")
     print(f"PASS ({scope}) in {time.perf_counter()-start:.1f}s. See each note for the analytic assumptions.")
 
 if __name__ == "__main__":
