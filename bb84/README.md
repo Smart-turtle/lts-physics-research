@@ -4,7 +4,7 @@
 
 2026 年 12 月 16 日，LTS Physics [BB84 one-way error threshold](https://lefttosolve.com/physics/p/bb84-one-way-error-threshold)。
 
-**有限长度结论**　对 $1-\sqrt3/2\le p\le1/2$，使用至多 38 个原始比特的任意经典预处理和公开消息，在一个容许的独立错误攻击下都不能产生正的信息差。完整阈值涉及任意长度，这个结果没有改变已知的渐近阈值区间。有限长度证书另见 [LTS PR 301759](https://github.com/lefttosolve2/open-math-agents/pull/301759)。该提案只涉及有限长度。
+**有限长度结论**　对 $`1-\sqrt3/2\le p\le1/2`$，使用至多 38 个原始比特的任意经典预处理和公开消息，在一个容许的独立错误攻击下都不能产生正的信息差。完整阈值涉及任意长度，这个结果没有改变已知的渐近阈值区间。有限长度证书另见 [LTS PR 301759](https://github.com/lefttosolve2/open-math-agents/pull/301759)。该提案只涉及有限长度。
 
 ## 建议阅读顺序
 
